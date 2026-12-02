@@ -28,6 +28,26 @@ double LinearAlgebra::Magnitude(const std::vector<double>& v){
   return std::sqrt(LinearAlgebra::DotProduct(v,v));
 }
 
+/*
+  * Module to compute square distances 
+  * Used for computations that involve KDE and similar models
+*/
+std::vector<double> LinearAlgebra::SquaredDistances(const std::vector<std::vector<double>>& Historical, std::vector<double> CurData){
+  if(Historical[0].size() == 0 || Historical.size() == 0){
+    throw invalid_argument("Cant perform distance calculations, no historical data");
+  }
+  std::vector<double> distances(Historical.size(), 0.0);
+  for(size_t i=0; i<Historical[0].size(); i++){
+    double dist = 0.0;
+    for(size_t j=0; j<Historical[0].size(); j++){
+      double difference = (Historical[i][j] - CurData[j]);
+      dist += (difference * difference);
+    }
+    distances[i] = dist;
+  }
+  return distances;
+}
+
 double LinearAlgebra::EuclideanDistance(const std::vector<double>& X1, const std::vector<double>& X2){
   if(X1.empty() || X2.empty() || X1.size() != X2.size()){
     throw std::invalid_argument("Vectors must be of equal size and not be empty");

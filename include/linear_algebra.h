@@ -8,6 +8,7 @@ class LinearAlgebra {
     // Core Vector Operations
     static double DotProduct(const std::vector<double>& X1, const std::vector<double>& X2);
     static double Magnitude(const std::vector<double>& v);
+    std::vector<double> SquaredDistances(const std::vector<std::vector<double>>& Historical, std::vector<double> CurData);
     static double EuclideanDistance(const std::vector<double>& X1, const std::vector<double>& X2);
     static double ManhattanDistance(const std::vector<double>& X1, const std::vector<double>& X2);
     static double ScalarProjection(const std::vector<double>& X1, const std::vector<double>& b);
